@@ -59,8 +59,7 @@
 
 ## Python conventions
 
-- Support Python 3.10+ and follow the Ruff configuration in `pyproject.toml`
-  (88-character lines; E4, E7, E9, F, and I rules).
+- Support Python 3.10+ and follow the Ruff configuration in `ruff.toml`.
 - Keep profile and watch-state data compatible with existing on-disk JSON.
   Validate file data and surface malformed data as clear errors rather than
   silently discarding it.
