@@ -82,14 +82,13 @@ def main():
         panel.get_by_role("tab", name="Websites", exact=True).click()
         for site in sites:
             panel.get_by_role('button', name=site['name'], exact=False).first.click()
-            with context.expect_page() as opened:
-                panel.locator('.sample').get_by_role('button', name='Apply').click()
-                expect(panel.locator('#apply-confirmation')).to_be_visible()
-                expect(panel.locator('#confirm-apply')).to_be_disabled()
-                panel.locator('#apply-profile').select_option('sam' if site['id'].startswith('ourdomain-amsterdam-diemen') else 'default')
-                expect(panel.locator('#apply-confirmation-details')).to_contain_text('Sam client' if site['id'].startswith('ourdomain-amsterdam-diemen') else 'Alex')
-                panel.get_by_role('button', name='Confirm and apply', exact=True).click()
-            destination = opened.value
+            existing_pages = set(context.pages)
+            panel.locator('.sample').get_by_role('button', name='Apply').click()
+            expect(panel.locator('#apply-confirmation')).to_be_visible()
+            expect(panel.locator('#confirm-apply')).to_be_disabled()
+            panel.locator('#apply-profile').select_option('sam' if site['id'].startswith('ourdomain-amsterdam-diemen') else 'default')
+            expect(panel.locator('#apply-confirmation-details')).to_contain_text('Sam client' if site['id'].startswith('ourdomain-amsterdam-diemen') else 'Alex')
+            panel.get_by_role('button', name='Confirm and apply', exact=True).click()
             for _ in range(450):
                 application = worker.evaluate("async id=>(await chrome.storage.local.get('spotalert.monitors.v2'))['spotalert.monitors.v2'].monitors.find(m=>m.id===id).application", site['id'])
                 if application and application.get('status') == 'stopped':
@@ -98,6 +97,18 @@ def main():
             else:
                 raise AssertionError('Application did not finish within 45 seconds')
             expect(panel.get_by_role('button', name='Continue application', exact=True)).to_have_count(0)
+            # Background extension tabs can open while the application tab navigates.
+            # Resolve the fixture page using the URL of the application tab we own.
+            tab_url = worker.evaluate(
+                "async id => (await chrome.tabs.get(id)).url",
+                application["tabId"],
+            )
+            destinations = [
+                page for page in context.pages
+                if page not in existing_pages and page.url == tab_url
+            ]
+            assert len(destinations) == 1, (site["id"], application["kind"])
+            destination = destinations[0]
             assert destination.evaluate("sessionStorage.getItem('dateChanges')") == '1', application
             assert destination.evaluate("sessionStorage.getItem('startClicks')") == ('2' if site['id'].startswith('canvas') else '1'), application
             assert application['build'] == panel.evaluate("async () => (await import('./application-diagnostics.js')).APPLICATION_BUILD"), application
