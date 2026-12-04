@@ -35,7 +35,7 @@ def profile():
 
 @pytest.fixture
 def bridge(monkeypatch):
-    with TemporaryDirectory(prefix="sa-", dir="/private/tmp") as directory:
+    with TemporaryDirectory(prefix="sa-", dir=Path("/tmp").resolve()) as directory:
         path = Path(directory)
         monkeypatch.setattr("SpotAlert.chrome_bridge.bridge_directory", lambda: path)
         monkeypatch.setattr(ChromeExtensionSession, "_open_chrome", lambda _: None)
