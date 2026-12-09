@@ -1,6 +1,6 @@
 # Legacy Python tools
 
-The main SpotAlert app is a [standalone Chrome extension](../README.md).
+The main SpotAlert app is a [standalone Chrome extension](../README.rst).
 For optional applicant-file storage, see [the profile helper](PROFILE_HELPER.md).
 The CLI/TUI below are legacy tools, independent of extension profiles and searches. These Python
 commands remain available for HTTP/API and separate-browser checks. Saved

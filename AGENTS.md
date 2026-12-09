@@ -77,13 +77,13 @@
 - Use the Playwright browser scripts only for the relevant browser-facing
   behavior. They run against isolated local fixtures and must not access a
   developer's real Chrome profile or live rental site.
-- Update `README.md` and the focused docs under `docs/` when changing
+- Update `README.rst` and the focused docs under `docs/` when changing
   user-facing extension behavior, safety boundaries, setup, or legacy Python
   behavior.
 
 ## Useful references
 
-- `README.md`: primary extension workflow, supported sites, privacy boundaries,
+- `README.rst`: primary extension workflow, supported sites, privacy boundaries,
   and development commands.
 - `docs/PYTHON.md`: legacy CLI/TUI behavior and setup.
 - `docs/PROFILE_HELPER.md`: optional local applicant-profile helper and its

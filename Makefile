@@ -25,7 +25,7 @@ help:
 extension:
 	@echo "Open chrome://extensions, enable Developer mode, and Load unpacked:"
 	@echo "  $(CURDIR)/SpotAlert/chrome_extension"
-	@echo "See README.md; Python is not required to run the extension."
+	@echo "See README.rst; Python is not required to run the extension."
 
 install:
 	$(PYTHON) -m pip install ".[dev,testing]"

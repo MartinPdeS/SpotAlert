@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "spotalert"
 version = "0.1.0"
 description = "SpotAlert Chrome extension assets, optional profile helper, and legacy rental-monitoring CLI."
-readme = "README.md"
+readme = "README.rst"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
