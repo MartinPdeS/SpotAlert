@@ -1,6 +1,14 @@
 # Edit this file, then run mps-maintenance readme.
 show_description: false
 introduction: |-
+  .. image:: https://raw.githubusercontent.com/MartinPdeS/SpotAlert/HEAD/SpotAlert/chrome_extension/icons/logo.svg#gh-light-mode-only
+     :alt: SpotAlert
+     :width: 64px
+
+  .. image:: https://raw.githubusercontent.com/MartinPdeS/SpotAlert/HEAD/SpotAlert/chrome_extension/icons/logo-dark.svg#gh-dark-mode-only
+     :alt: SpotAlert
+     :width: 64px
+
   A standalone Chrome extension for monitoring website availability in your normal browser session. Create a search for a saved profile, select locations, and choose auto-apply, email, or both. **Monitoring and applications run entirely in Chrome.** Python is optional for `local profile backups <docs/PROFILE_HELPER.md>`__, browser development tests, and the `legacy CLI/TUI <docs/PYTHON.md>`__.
 
   .. _install-or-update:
