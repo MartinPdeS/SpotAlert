@@ -1,7 +1,7 @@
 spotalert
 =========
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/SpotAlert/HEAD/SpotAlert/chrome_extension/icons/logo.svg#gh-light-mode-only
+.. image:: https://raw.githubusercontent.com/MartinPdeS/SpotAlert/HEAD/SpotAlert/chrome_extension/icons/logo-light.svg#gh-light-mode-only
    :alt: SpotAlert
    :width: 64px
 
